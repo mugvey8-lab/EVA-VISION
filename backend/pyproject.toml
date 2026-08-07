@@ -1,0 +1,86 @@
+[project]
+name = "ai-surveillance-platform"
+version = "1.0.0"
+description = "AI-powered video surveillance and employee analytics platform"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+
+dependencies = [
+    # Web Framework
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "python-multipart>=0.0.6",
+    
+    # Database
+    "sqlalchemy>=2.0.0",
+    "psycopg2-binary>=2.9.9",
+    "alembic>=1.12.0",
+    
+    # Authentication & Security
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "bcrypt>=4.0.1",
+    
+    # Validation & Settings
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    
+    # AI / ML (optional, install CUDA version as needed)
+    "numpy>=1.24.0",
+    "opencv-python-headless>=4.8.0",
+    "scipy>=1.11.0",
+    # "ultralytics>=8.0.0",  # YOLO models
+    # "onnxruntime-gpu>=1.16.0",  # or onnxruntime for CPU
+    
+    # Utilities
+    "httpx>=0.25.0",
+    "aiofiles>=23.2.1",
+    
+    # Logging
+    "structlog>=23.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.11.0",
+    "ruff>=0.1.6",
+    "mypy>=1.7.0",
+]
+
+tensorrt = [
+    "tensorrt>=8.6.0",
+]
+
+deepstream = [
+    # NVIDIA DeepStream SDK (install separately from NVIDIA)
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
